@@ -50,7 +50,7 @@ describe Markaby do
   it "should create locals as singleton methods" do
     builder = Markaby::Builder.new
     builder.locals = { :one => "two", :three => "four" }
-    builder.singleton_methods.should == [:one, :three]
+    builder.singleton_methods.should match_array([:one, :three])
   end
 
   it "should work with builder bang methods" do
