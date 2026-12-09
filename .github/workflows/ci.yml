@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Older Rubies on ubuntu-22.04 (setup-ruby supports 2.6+ there)
+          - ruby: '2.6'
+            os: ubuntu-22.04
+            experimental: false
+          # Current supported Rubies on ubuntu-latest
+          - ruby: '2.7'
+            os: ubuntu-latest
+            experimental: false
+          - ruby: '3.0'
+            os: ubuntu-latest
+            experimental: false
+          - ruby: '3.1'
+            os: ubuntu-latest
+            experimental: false
+          - ruby: '3.2'
+            os: ubuntu-latest
+            experimental: false
+          - ruby: '3.3'
+            os: ubuntu-latest
+            experimental: false
+          - ruby: '3.4'
+            os: ubuntu-latest
+            experimental: false
+          # Development version (allowed to fail)
+          - ruby: head
+            os: ubuntu-latest
+            experimental: true
+
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler-cache: true
+      
+      - name: Run tests
+        run: bundle exec rake spec
