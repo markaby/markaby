@@ -6,4 +6,5 @@ module Kernel
   def mab(*args, &block)
     Markaby::Builder.new(*args, &block).to_s
   end
+  ruby2_keywords(:mab) if respond_to?(:ruby2_keywords, true)
 end
