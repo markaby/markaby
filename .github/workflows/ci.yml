@@ -14,7 +14,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Older Rubies on ubuntu-22.04 (setup-ruby supports 2.6+ there)
+          # Older Rubies on ubuntu-22.04 (setup-ruby supports 2.3+ there)
+          - ruby: '2.3'
+            os: ubuntu-22.04
+            experimental: false
+          - ruby: '2.4'
+            os: ubuntu-22.04
+            experimental: false
+          - ruby: '2.5'
+            os: ubuntu-22.04
+            experimental: false
           - ruby: '2.6'
             os: ubuntu-22.04
             experimental: false
