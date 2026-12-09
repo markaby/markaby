@@ -10,5 +10,5 @@ group :test do
   gem "rake"
   gem "rspec"
   gem "test-unit"
-  gem "byebug"
+  gem "ostruct" # Required by rake on Ruby 3.3+
 end

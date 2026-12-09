@@ -3,7 +3,8 @@ require "markaby"
 
 module Kernel
   # Shortcut for creating a quick block of Markaby.
-  def mab(...)
-    Markaby::Builder.new(...).to_s
+  def mab(*args, &block)
+    Markaby::Builder.new(*args, &block).to_s
   end
+  ruby2_keywords(:mab) if respond_to?(:ruby2_keywords, true)
 end

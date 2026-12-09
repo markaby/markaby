@@ -252,10 +252,11 @@ module Markaby
 
     private
 
-    def method_missing(...)
+    def method_missing(method, *args, &block)
       transform_stream unless transformed_stream?
-      @str.__send__(...)
+      @str.__send__(method, *args, &block)
     end
+    ruby2_keywords(:method_missing) if respond_to?(:ruby2_keywords, true)
 
     def respond_to_missing? sym, *args
       @str.respond_to? sym
