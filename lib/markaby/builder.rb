@@ -252,9 +252,9 @@ module Markaby
 
     private
 
-    def method_missing(...)
+    def method_missing(method, *args, &block)
       transform_stream unless transformed_stream?
-      @str.__send__(...)
+      @str.__send__(method, *args, &block)
     end
 
     def respond_to_missing? sym, *args
