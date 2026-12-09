@@ -10,5 +10,4 @@ group :test do
   gem "rake"
   gem "rspec"
   gem "test-unit"
-  gem "byebug", platforms: :mri
 end
