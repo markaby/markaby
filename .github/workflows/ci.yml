@@ -57,12 +57,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       
+      - name: Remove lockfile for old Ruby versions
+        if: matrix.bundler != ''
+        run: rm Gemfile.lock
+      
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: ${{ matrix.ruby }}
           bundler: ${{ matrix.bundler }}
           bundler-cache: true
+        env:
+          BUNDLE_WITHOUT: ${{ matrix.bundler != '' && 'lint' || '' }}
       
       - name: Run tests
         run: bundle exec rake spec
+        env:
+          BUNDLE_WITHOUT: ${{ matrix.bundler != '' && 'lint' || '' }}
