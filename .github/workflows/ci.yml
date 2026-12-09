@@ -19,22 +19,27 @@ jobs:
           - ruby: '2.2'
             os: ubuntu-latest
             container: ruby:2.2
+            bundler: '< 2'
             experimental: false
           - ruby: '2.3'
             os: ubuntu-latest
             container: ruby:2.3
+            bundler: '~> 2.3.0'
             experimental: false
           - ruby: '2.4'
             os: ubuntu-latest
             container: ruby:2.4
+            bundler: '~> 2.3.0'
             experimental: false
           - ruby: '2.5'
             os: ubuntu-latest
             container: ruby:2.5
+            bundler: '~> 2.3.0'
             experimental: false
           - ruby: '2.6'
             os: ubuntu-latest
             container: ruby:2.6
+            bundler: '~> 2.3.0'
             experimental: false
           # Current supported Rubies on ubuntu-latest
           - ruby: '2.7'
@@ -73,7 +78,7 @@ jobs:
       - name: Install dependencies (container)
         if: matrix.container != ''
         run: |
-          gem install bundler -v 2.4.13
+          gem install bundler -v '${{ matrix.bundler }}'
           bundle install --jobs 4 --retry 3
       
       - name: Run tests
