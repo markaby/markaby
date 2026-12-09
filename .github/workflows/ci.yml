@@ -9,26 +9,32 @@ on:
 jobs:
   test:
     runs-on: ${{ matrix.os }}
+    container: ${{ matrix.container }}
     continue-on-error: ${{ matrix.experimental }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          # Older Rubies on ubuntu-20.04 (EOL versions)
+          # Older Rubies in Docker containers (EOL versions)
           - ruby: '2.2'
-            os: ubuntu-20.04
+            os: ubuntu-latest
+            container: ruby:2.2
             experimental: false
           - ruby: '2.3'
-            os: ubuntu-20.04
+            os: ubuntu-latest
+            container: ruby:2.3
             experimental: false
           - ruby: '2.4'
-            os: ubuntu-20.04
+            os: ubuntu-latest
+            container: ruby:2.4
             experimental: false
           - ruby: '2.5'
-            os: ubuntu-20.04
+            os: ubuntu-latest
+            container: ruby:2.5
             experimental: false
           - ruby: '2.6'
-            os: ubuntu-20.04
+            os: ubuntu-latest
+            container: ruby:2.6
             experimental: false
           # Current supported Rubies on ubuntu-latest
           - ruby: '2.7'
@@ -58,10 +64,17 @@ jobs:
       - uses: actions/checkout@v4
       
       - name: Set up Ruby
+        if: matrix.container == ''
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
+      
+      - name: Install dependencies (container)
+        if: matrix.container != ''
+        run: |
+          gem install bundler -v 2.4.13
+          bundle install --jobs 4 --retry 3
       
       - name: Run tests
         run: bundle exec rake spec
