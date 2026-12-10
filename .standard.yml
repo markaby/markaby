@@ -1,4 +1,24 @@
-# Pin the target Ruby so standard does not default to the running Ruby.
-# The locked rubocop-ast (1.28.1) does not recognise Ruby 4.0 and raises
+# Target the gemspec's minimum Ruby (required_ruby_version >= 2.3.0) so lint
+# never suggests syntax unavailable on 2.3 (e.g. `...` argument forwarding).
+# Pinning also avoids standard defaulting to the running Ruby: the locked
+# rubocop-ast (1.28.1) does not recognise Ruby 4.0 and raises
 # "RuboCop found unknown Ruby version: 4.0".
-ruby_version: 3.3
+ruby_version: 2.3
+
+ignore:
+  # AttrCore, AttrsBoolean, AttrsHTML5, etc. are public Markaby:: constants;
+  # renaming them to SCREAMING_SNAKE_CASE would break external users.
+  - "lib/markaby/tagset.rb":
+      - Naming/ConstantName
+  - "lib/markaby/html5.rb":
+      - Naming/ConstantName
+  # CssProxy deliberately overrides respond_to? and treats every message as a
+  # CSS class/id. Adding respond_to_missing? would change Object#method and
+  # related reflection behaviour.
+  - "lib/markaby/cssproxy.rb":
+      - Style/MissingRespondToMissing
+  # Specs use `actual.should == expected` (an assertion, not a void ==) and
+  # intentionally place bare string literals in builder blocks to test that
+  # only the last value is used.
+  - "spec/**/*":
+      - Lint/Void
