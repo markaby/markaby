@@ -1,6 +1,7 @@
 = HEAD
 
 * Builder#to_s and fragments now consistently return UTF-8 strings (previously US-ASCII when empty or all-ASCII) #33 - https://github.com/markaby/markaby/issues/33
+* Fix line numbers in Rails template backtraces being off (#20) - https://github.com/markaby/markaby/issues/20
 
 = 0.9.5
 

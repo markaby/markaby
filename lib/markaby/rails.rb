@@ -25,11 +25,9 @@ module Markaby
       end
 
       def call(template, source = template.source)
-        <<-CODE
-          Markaby::Builder.new(Markaby::Rails::TemplateHandler.options, self) do
-            #{source}
-          end.to_s
-        CODE
+        # Keep the template source on the first line of the generated code so
+        # that line numbers in backtraces match the template (issue #20).
+        "Markaby::Builder.new(Markaby::Rails::TemplateHandler.options, self) do; #{source}\nend.to_s\n"
       end
     end
   end
