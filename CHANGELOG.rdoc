@@ -1,5 +1,15 @@
 = HEAD
 
+= 0.9.5
+
+* Minimum Ruby version is now 2.3.0
+* Dependabot - Bump rexml from 3.3.9 to 3.4.2 #60 - https://github.com/markaby/markaby/pull/60
+* smtlaissezfaire - Extend Ruby matrix: test 2.3-2.5 on ubuntu-22.04 #59 - https://github.com/markaby/markaby/pull/59
+* smtlaissezfaire - Update dependencies: rexml 3.3.9 and make byebug optional #57 - https://github.com/markaby/markaby/pull/57
+* smtlaissezfaire - Add GitHub Actions CI workflow #56 - https://github.com/markaby/markaby/pull/56
+* cbaines - fix the singleton methods spec using match_array #55 - https://github.com/markaby/markaby/pull/55
+* Aesthetikx - Fix Various Typos #54 - https://github.com/markaby/markaby/pull/54
+
 = 0.9.4
 
 * Earlopain - Fix compatibility with latest builder release #49
