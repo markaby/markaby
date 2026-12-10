@@ -31,7 +31,7 @@ end
 
 namespace :release do
   # make sure to bump version + update changelogs in lib/markaby/version.rb before running
-  task :patch => [:spec, :update_gemspec, :tag_release, :build, :push_tags]
+  task :patch => [:spec, :update_gemspec, :tag_release, :build, :push_tags, :push_gem]
 
   task :update_gemspec => ["gemspec:commit"]
 
