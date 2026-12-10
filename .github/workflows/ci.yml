@@ -49,6 +49,9 @@ jobs:
           - ruby: '3.4'
             os: ubuntu-latest
             experimental: false
+          - ruby: '4.0'
+            os: ubuntu-latest
+            experimental: false
           # Development version (allowed to fail)
           - ruby: head
             os: ubuntu-latest
