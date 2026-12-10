@@ -72,8 +72,22 @@ jobs:
           bundler-cache: true
         env:
           BUNDLE_WITHOUT: ${{ matrix.bundler != '' && 'lint' || '' }}
-      
+
       - name: Run tests
         run: bundle exec rake spec
         env:
           BUNDLE_WITHOUT: ${{ matrix.bundler != '' && 'lint' || '' }}
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "4.0"
+          bundler-cache: true
+
+      - name: Run standardrb
+        run: bundle exec standardrb
