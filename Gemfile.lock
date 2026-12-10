@@ -2,6 +2,7 @@ GEM
   remote: https://rubygems.org/
   specs:
     ast (2.4.2)
+    base64 (0.3.0)
     builder (3.3.0)
     diff-lcs (1.5.0)
     json (2.6.3)
@@ -12,6 +13,7 @@ GEM
     parser (3.2.2.1)
       ast (~> 2.4.1)
     power_assert (2.0.3)
+    racc (1.8.1)
     rainbow (3.1.1)
     rake (13.0.6)
     regexp_parser (2.8.0)
@@ -68,8 +70,10 @@ PLATFORMS
   x86_64-darwin-17
 
 DEPENDENCIES
+  base64
   builder
   ostruct
+  racc
   rake
   rspec
   standardrb
