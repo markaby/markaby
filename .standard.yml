@@ -1,0 +1,4 @@
+# Pin the target Ruby so standard does not default to the running Ruby.
+# The locked rubocop-ast (1.28.1) does not recognise Ruby 4.0 and raises
+# "RuboCop found unknown Ruby version: 4.0".
+ruby_version: 3.3
