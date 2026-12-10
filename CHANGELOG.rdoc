@@ -1,7 +1,11 @@
 = HEAD
 
-* Builder#to_s and fragments now consistently return UTF-8 strings (previously US-ASCII when empty or all-ASCII) #33 - https://github.com/markaby/markaby/issues/33
-* Fix line numbers in Rails template backtraces being off (#20) - https://github.com/markaby/markaby/issues/20
+= 0.9.6 (2026-12-10)
+
+* smtlaissezfaire - Builder#to_s and fragments now consistently return UTF-8 strings (previously US-ASCII when empty or all-ASCII), fixes #33 #64 - https://github.com/markaby/markaby/pull/64
+* smtlaissezfaire - Fix line numbers in Rails template backtraces being off, fixes #20 #65 - https://github.com/markaby/markaby/pull/65
+* smtlaissezfaire - Make standardrb load on Ruby 3.3+ and 4.0 (add racc and base64 to the lint group, pin target Ruby) #66 - https://github.com/markaby/markaby/pull/66
+* smtlaissezfaire - Fix existing standardrb offenses and target Ruby 2.3 for lint #67 - https://github.com/markaby/markaby/pull/67
 
 = 0.9.5
 
