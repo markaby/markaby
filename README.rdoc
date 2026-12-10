@@ -351,3 +351,14 @@ turn around and take some cues.
 
 aredridel (Aria Stewart - aredridel@nbtsc.org)
   - Make exceptions inherit from StandardError (f259c0)
+
+== Releasing
+
+For maintainers releasing a new version:
+
+1. Bump the version in `lib/markaby/version.rb`
+2. Update `CHANGELOG.rdoc` with the changes
+3. Merge to master
+4. Run `bundle exec rake release` from a clean master checkout
+
+Bundler's rake release task will build the gem, tag vX.Y.Z, push the tag to GitHub, and push the gem to RubyGems.
