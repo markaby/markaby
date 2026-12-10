@@ -114,5 +114,38 @@ module Markaby
         out.should == "<h1>foo</h1>"
       end
     end
+
+    describe "output encoding (issue #33)" do
+      def encoding_of(&block)
+        Markaby::Builder.new(&block).to_s.encoding
+      end
+
+      it "should return UTF-8 for text" do
+        encoding_of { text "abc" }.should eq(Encoding::UTF_8)
+      end
+
+      it "should return UTF-8 for a tag with a block" do
+        encoding_of { b { "abc" } }.should eq(Encoding::UTF_8)
+      end
+
+      it "should return UTF-8 for an empty builder" do
+        Markaby::Builder.new.to_s.encoding.should eq(Encoding::UTF_8)
+        encoding_of {}.should eq(Encoding::UTF_8)
+        encoding_of { nil }.should eq(Encoding::UTF_8)
+      end
+
+      it "should return UTF-8 when all output pieces are US-ASCII" do
+        ascii = "abc".encode(Encoding::US_ASCII)
+        encoding_of { text ascii }.should eq(Encoding::UTF_8)
+      end
+
+      it "should return UTF-8 when a fragment is converted to a string" do
+        encoding_of { text b("y").to_s }.should eq(Encoding::UTF_8)
+      end
+
+      it "should return UTF-8 for captured output" do
+        Markaby::Builder.new.capture { b "x" }.encoding.should eq(Encoding::UTF_8)
+      end
+    end
   end
 end
