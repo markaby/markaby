@@ -55,7 +55,10 @@ module Markaby
 
       def transform_attributes tag_name, attributes
         attributes[:name] ||= attributes[:id] if forms.include?(tag_name) && attributes[:id]
-        attributes.transform_keys! { |name| transform_attribute_name name }
+        # transform_keys! is Ruby 2.5+, use manual approach for 2.3-2.4
+        transformed_keys = {}
+        attributes.each_key { |name| transformed_keys[name] = transform_attribute_name(name) }
+        attributes.keys.each { |old_name| attributes[transformed_keys[old_name]] = attributes.delete(old_name) }
         hashed_attributes = attributes.keys.select { |name| attributes[name].is_a? Hash }
         hashed_attributes.each { |name| transform_attribute_hash attributes, name }
         attributes.reject! { |name, value| name.nil? || (AttrsBoolean.include?(name) && value.nil?) }
