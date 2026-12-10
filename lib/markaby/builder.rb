@@ -226,6 +226,14 @@ module Markaby
   end
 
   class Stream < Array
+    # Array#join returns US-ASCII for an empty array or when every element is
+    # US-ASCII (e.g. tag names from Symbols), so normalize that case to UTF-8
+    # to keep output encoding consistent.
+    def join(*)
+      str = super
+      str.force_encoding(Encoding::UTF_8) if str.encoding == Encoding::US_ASCII
+      str
+    end
     alias_method :to_s, :join
   end
 
@@ -267,7 +275,7 @@ module Markaby
 
       # We can't do @stream.slice!(@start, @length),
       # as it would invalidate the @starts and @lengths of other Fragment instances.
-      @str = @stream[@start, @length].join.to_s
+      @str = Stream.new(@stream[@start, @length]).join
       @stream[@start, @length] = [nil] * @length
     end
 

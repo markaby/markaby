@@ -1,5 +1,7 @@
 = HEAD
 
+* Builder#to_s and fragments now consistently return UTF-8 strings (previously US-ASCII when empty or all-ASCII) #33 - https://github.com/markaby/markaby/issues/33
+
 = 0.9.5
 
 * Minimum Ruby version is now 2.3.0
